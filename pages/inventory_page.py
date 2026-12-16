@@ -9,6 +9,8 @@ class InventoryPage:
         self.items = page.locator(".inventory_item")
         self.cart_badge = page.locator(".shopping_cart_badge")
         self.cart_link = page.locator(".shopping_cart_link")
+        self.sort_dropdown = page.locator("[data-test='product-sort-container']")
+        self.prices = page.locator("[data-test='inventory-item-price']")
 
     def add_to_cart(self, slug: str) -> None:
         # slug example: "sauce-labs-backpack"
@@ -17,5 +19,9 @@ class InventoryPage:
     def remove_from_cart(self, slug: str) -> None:
         self.page.locator(f"[data-test='remove-{slug}']").click()
 
+    def sort_by(self, option: str) -> None:
+    # option values: "az", "za", "lohi", "hilo"
+        self.sort_dropdown.select_option(option)
+    
     def open_cart(self) -> None:
         self.cart_link.click()

@@ -26,6 +26,13 @@ def inventory_page(page: Page, login_page: LoginPage) -> InventoryPage:
 def cart_page(page: Page) -> CartPage:
     return CartPage(page)
 
+@pytest.fixture
+def two_items_in_cart(inventorypage: InventoryPage) -> InventoryPage:
+    """Logs in (via inventory_page) and adds two products to the cart."""
+    inventory_page.add_to_cart("sauce-labs-backpack")
+    inventory_page.add_to_cart("sauce-labs-bike-light")
+    return inventory_page
+
 
 @pytest.fixture(scope="session")
 def api(playwright):
