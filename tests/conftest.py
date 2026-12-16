@@ -27,7 +27,7 @@ def cart_page(page: Page) -> CartPage:
     return CartPage(page)
 
 @pytest.fixture
-def two_items_in_cart(inventorypage: InventoryPage) -> InventoryPage:
+def two_items_in_cart(inventory_page: InventoryPage) -> InventoryPage:
     """Logs in (via inventory_page) and adds two products to the cart."""
     inventory_page.add_to_cart("sauce-labs-backpack")
     inventory_page.add_to_cart("sauce-labs-bike-light")
