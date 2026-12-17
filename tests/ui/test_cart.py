@@ -32,3 +32,8 @@ def test_all_prices_sorted_low_to_high(inventory_page):
     inventory_page.sort_by("lohi")
     prices = [float(p.replace("$", "")) for p in inventory_page.prices.all_text_contents()]
     assert prices == sorted(prices)
+
+def test_all_prices_sorted_high_to_low(inventory_page):
+    inventory_page.sort_by("hilo")
+    prices = [float(p.replace("$", "")) for p in inventory_page.prices.all_text_contents()]
+    assert prices == sorted(prices, reverse=True)
