@@ -1,6 +1,6 @@
 # AI Test Automation Platform
 
-![tests](https://github.com/YOUR_USERNAME/ai-test-automation-platform/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/alishanferozali/ai-test-automation-platform/actions/workflows/tests.yml/badge.svg)
 
 A test automation platform built in stages. **Week 1:** Playwright (Python) UI and API suite with Page Object Model, running in parallel across browsers in GitHub Actions and Docker.
 
