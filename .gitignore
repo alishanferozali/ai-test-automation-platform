@@ -6,3 +6,9 @@ test-results/
 reports/
 .pytest_cache/
 WEEK1_GUIDE.md
+.env
+results/
+WEEK2_GUIDE.md
+WEEK2_GEMINI_GUIDE.md
+.playwright-mcp/
+GITIGNORE_ADDITIONS.txt

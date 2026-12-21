@@ -42,6 +42,20 @@ _Add a screenshot of the green Actions run and an HTML report here._
 
 ## Roadmap
 - [x] Week 1: Playwright, CI, Docker
-- [ ] Week 2: MCP server and test-generating agent
+## Results
+CI runs the suite on Chromium and Firefox and uploads the HTML report and traces as artifacts.
+
+![GitHub Actions run](docs/week1-actions.png)
+![HTML test report](docs/week1-report.png)
+![Docker run](docs/week1-docker.png)
+- [x] Week 2: MCP server and test-generating agent
+## Playwright MCP demo(Gemini CLI controlling a browser)
+![Gemini CLI driving a browser through the Playwright MCP server](docs/day10-playwright-mcp.png)
+
+### My own MCP server with path restrictions
+The server exposes test tools to AI clients, and refuses files outside `tests/` and `pages/`. Tested with the MCP Inspector and Gemini CLI.
+![MCP server reading api/test_posts.py file](docs/mcp-server.png)
+![Inspector rejecting a path outside the allowed folders](docs/guardrail-inspector.png)
+![Gemini CLI hitting the same guardrail](docs/guardrail-gemini-CLI.png)
 - [ ] Week 3: RAG service and LLM evaluation harness
 - [ ] Week 4: Kubernetes Job, polish
