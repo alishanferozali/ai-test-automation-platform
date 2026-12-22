@@ -57,5 +57,22 @@ The server exposes test tools to AI clients, and refuses files outside `tests/` 
 ![MCP server reading api/test_posts.py file](docs/mcp-server.png)
 ![Inspector rejecting a path outside the allowed folders](docs/guardrail-inspector.png)
 ![Gemini CLI hitting the same guardrail](docs/guardrail-gemini-CLI.png)
+## Week 2: AI test-writing agent
+A function-calling agent (Gemini API, `gemini-3.5-flash-lite`) turns a user story into a Playwright test, runs it and repairs failures. It can only write `test_gen_*.py` files inside `tests/generated/`, and stops after 8 steps. Generated tests were reviewed by hand before being committed.
+
+**Experiment:** story `stories/add_to_cart.md`, same story run 3 times per prompt version. Raw logs are in `docs/runs/`.
+
+| Prompt version | Runs | Passed in the end | Passed first try | Avg steps | Avg tokens in | Avg tokens out | Tests per run |
+|---|---|---|---|---|---|---|---|
+| v1 (baseline) | 3 | 3/3 | 3/3 | 3.7 | 6,293 | 450 | 1 |
+| v2 (slugs, naming rules, happy-path + negative test) | 3 | 3/3 | 3/3 | 3.0 | 5,370 | 425 | 2 |
+
+**Findings**
+- Both prompt versions passed on every run, so 3 runs per version cannot show a difference in pass rate.
+- v2 produced two tests per run (happy path plus a negative test), where v1 produced one.
+- In v1 run 3 the agent rewrote an already passing test, which cost two extra steps and about 4,500 more input tokens. That outlier makes the v1 averages look worse than the other two v1 runs.
+- A passing run does not prove the test is good. See the review notes below.
+
+**Limits:** 3 runs per version is a very small sample, one story, one model. These numbers describe this experiment only and are not a general success rate.
 - [ ] Week 3: RAG service and LLM evaluation harness
 - [ ] Week 4: Kubernetes Job, polish

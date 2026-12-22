@@ -82,7 +82,8 @@ def main(story_path: str) -> None:
         contents.append(types.Content(role="user", parts=response_parts))
     else:
         print("\nStopped: reached the step limit.")
-
+        
+    print(f"\nSteps used: {step}")
     print(f"\nTokens used: {tokens_in} in, {tokens_out} out")
     print("Review tests/generated/ before you commit anything.")
 
