@@ -37,6 +37,12 @@ Rules:
 - Mark every test with @pytest.mark.ui.
 - Save the test with write_test_file, run it with run_tests, and fix it if it fails.
 - When it passes (or after 3 failed attempts), reply with a short summary and stop.
+- Name the file test_gen_<topic>.py (for example test_gen_add_to_cart.py).
+- Product slugs for add_to_cart / remove_from_cart: sauce-labs-backpack,
+  sauce-labs-bike-light, sauce-labs-bolt-t-shirt, sauce-labs-fleece-jacket,
+  sauce-labs-onesie.
+- Product names shown on screen match those slugs, for example "Sauce Labs Backpack".
+- Write one happy-path test and one negative test per story.
 
 PROJECT SOURCE:
 {project_source()}
