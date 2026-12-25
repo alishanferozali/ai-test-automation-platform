@@ -74,5 +74,49 @@ A function-calling agent (Gemini API, `gemini-3.5-flash-lite`) turns a user stor
 - A passing run does not prove the test is good. See the review notes below.
 
 **Limits:** 3 runs per version is a very small sample, one story, one model. These numbers describe this experiment only and are not a general success rate.
-- [ ] Week 3: RAG service and LLM evaluation harness
+- [x] Week 3: RAG service and LLM evaluation harness
+## Day 15: Chunking and embeddings
+
+I split 10 support documents into chunks, turned them into embeddings and stored them in a small vector store (numpy). The chunk counts below come from the chunking step alone, so any embedder gives the same numbers.
+
+| Chunk size (characters) | Overlap | Chunks |
+|---|---|---|
+| 500 (default) | 100 | 13 |
+| 150 | 100 | 66 |
+| 150 | 20 | 43 |
+| 2000 | 100 | 10 |
+
+**What I noticed:**
+- At size 2000, every document fits in one chunk, so chunking does nothing (10 chunks for 10 documents).
+- At size 150, a large overlap makes the chunk count balloon (66, against 43 with a small overlap), because each chunk repeats most of the one before it.
+
+**Why both extremes hurt:** Chunks that are too big mix several topics, so one blurry embedding matches many questions weakly and the model gets extra text that isn't relevant. Chunks that are too small cut a rule away from the sentence it belongs to, so the model can see half an answer.
+
+I haven't measured retrieval quality for these settings yet. That comes with the recall@k and MRR evaluation on Day 18.
+
+**Embeddings:** The Gemini index built on the first try (13 chunks from 10 documents). The model that worked was `gemini-embedding-001`, the project default. My key also lists `gemini-embedding-2` and `gemini-embedding-2-preview`.
+
+### Day 16: RAG question-answering API (FastAPI)
+
+The retrieval pipeline is exposed as a small web service.
+
+```bash
+python -m uvicorn rag_service.app:get_app --factory --port 8000
+# then open http://127.0.0.1:8000/docs
+```
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Returns `{"status": "ok"}` so tools can check the service is alive |
+| `POST /ask` | Takes `{"question": "...", "k": 5}` and returns the answer, a `refused` flag and the source chunks with similarity scores |
+
+![API answering a question with sources](docs/day16-api.png)
+
+What I checked:
+- **Answerable question** ("How long is the password reset link valid?") returned "30 minutes" with `password-reset` as the top source (score 0.753).
+- **Question the documents can't answer** ("Who is the CEO of Canada") returned `refused: true` instead of a made-up answer.
+- **Bad input** (too short, too long, blank, `k` out of range or the wrong type) is rejected with **422** before it reaches the model. 13 API tests cover this.
+- **Pipeline failures** return a generic **502** to the caller, while the real error goes to the server log. This keeps internal details from leaking.
+
+**Bug I hit:** `/ask` returned 502 because `uvicorn` was running on a different Python than my `.venv`, so `google.genai` was missing. I found it by logging the real exception, and fixed it by starting the server with `python -m uvicorn`.
 - [ ] Week 4: Kubernetes Job, polish

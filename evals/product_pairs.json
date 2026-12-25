@@ -1,0 +1,282 @@
+[
+  {
+    "id": "d01",
+    "split": "dev",
+    "listing": "Acme TrailPro 30L Hiking Backpack - Black - Brand New",
+    "catalog": "Acme TrailPro Hiking Backpack, 30 Liter, Color: Black",
+    "match": true
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "listing": "Samsung Galaxy Buds2 Pro Wireless Earbuds Graphite",
+    "catalog": "Samsung Galaxy Buds2 Pro True Wireless Bluetooth Earbuds, Graphite",
+    "match": true
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "listing": "Nike Air Zoom Pegasus 40 Mens Running Shoes size 10 blue",
+    "catalog": "Nike Men's Air Zoom Pegasus 40 Road Running Shoes, Size 10, Blue",
+    "match": true
+  },
+  {
+    "id": "d04",
+    "split": "dev",
+    "listing": "Logitech MX Master 3S wireless mouse graphite",
+    "catalog": "Logitech MX Master 3S Performance Wireless Mouse, Graphite",
+    "match": true
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "listing": "Instant Pot Duo 7-in-1 6 Quart pressure cooker",
+    "catalog": "Instant Pot Duo 7-in-1 Electric Pressure Cooker, 6 Qt",
+    "match": true
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "listing": "Kindle Paperwhite 16GB 2024 e-reader",
+    "catalog": "Amazon Kindle Paperwhite (16 GB) 2024 release e-reader",
+    "match": true
+  },
+  {
+    "id": "d07",
+    "split": "dev",
+    "listing": "Levi's 501 Original Fit Jeans, 32x32, Dark Wash",
+    "catalog": "Levi's Men's 501 Original Fit Jeans, W32 L32, Dark Wash",
+    "match": true
+  },
+  {
+    "id": "d08",
+    "split": "dev",
+    "listing": "Hydro Flask 32 oz Wide Mouth Bottle Pacific",
+    "catalog": "Hydro Flask 32 Oz Wide Mouth Water Bottle, Pacific",
+    "match": true
+  },
+  {
+    "id": "d09",
+    "split": "dev",
+    "listing": "Anker 20000mAh PowerCore portable charger",
+    "catalog": "Anker PowerCore 20000 Portable Power Bank, 20,000mAh",
+    "match": true
+  },
+  {
+    "id": "d10",
+    "split": "dev",
+    "listing": "Bose QuietComfort Headphones Noise Cancelling Black",
+    "catalog": "Bose QuietComfort Wireless Noise Cancelling Headphones, Black",
+    "match": true
+  },
+  {
+    "id": "d11",
+    "split": "dev",
+    "listing": "Acme TrailPro 30L Hiking Backpack - Black",
+    "catalog": "Acme TrailPro Hiking Backpack, 40 Liter, Color: Black",
+    "match": false
+  },
+  {
+    "id": "d12",
+    "split": "dev",
+    "listing": "Samsung Galaxy Buds2 Pro Graphite",
+    "catalog": "Samsung Galaxy Buds2 Wireless Earbuds, Graphite",
+    "match": false
+  },
+  {
+    "id": "d13",
+    "split": "dev",
+    "listing": "Nike Air Zoom Pegasus 40 Mens size 10 blue",
+    "catalog": "Nike Men's Air Zoom Pegasus 40 Road Running Shoes, Size 11, Blue",
+    "match": false
+  },
+  {
+    "id": "d14",
+    "split": "dev",
+    "listing": "Logitech MX Master 3S mouse graphite",
+    "catalog": "Logitech MX Anywhere 3S Compact Wireless Mouse, Graphite",
+    "match": false
+  },
+  {
+    "id": "d15",
+    "split": "dev",
+    "listing": "Instant Pot Duo 6 Quart pressure cooker",
+    "catalog": "Instant Pot Duo Crisp 6 Quart Pressure Cooker with Air Fryer Lid",
+    "match": false
+  },
+  {
+    "id": "d16",
+    "split": "dev",
+    "listing": "Kindle Paperwhite 16GB e-reader",
+    "catalog": "Kindle Paperwhite Signature Edition 32 GB e-reader",
+    "match": false
+  },
+  {
+    "id": "d17",
+    "split": "dev",
+    "listing": "Levi's 501 Original jeans 32x32 dark wash",
+    "catalog": "Levi's Men's 505 Regular Fit Jeans, W32 L32, Dark Wash",
+    "match": false
+  },
+  {
+    "id": "d18",
+    "split": "dev",
+    "listing": "Hydro Flask 32 oz Wide Mouth Bottle Pacific",
+    "catalog": "Hydro Flask 40 Oz Wide Mouth Water Bottle, Pacific",
+    "match": false
+  },
+  {
+    "id": "d19",
+    "split": "dev",
+    "listing": "Anker 20000mAh PowerCore portable charger",
+    "catalog": "Anker 10000mAh PowerCore Slim Portable Charger",
+    "match": false
+  },
+  {
+    "id": "d20",
+    "split": "dev",
+    "listing": "Bose QuietComfort Headphones Black",
+    "catalog": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones, Black",
+    "match": false
+  },
+  {
+    "id": "t01",
+    "split": "test",
+    "listing": "Dyson V8 Cordless Vacuum Cleaner, Silver",
+    "catalog": "Dyson V8 Cordless Stick Vacuum, Silver/Nickel",
+    "match": true
+  },
+  {
+    "id": "t02",
+    "split": "test",
+    "listing": "Apple AirPods Pro 2nd generation USB-C",
+    "catalog": "Apple AirPods Pro (2nd Generation) with MagSafe Case (USB-C)",
+    "match": true
+  },
+  {
+    "id": "t03",
+    "split": "test",
+    "listing": "Ninja Foodi 8 Qt air fryer DZ201",
+    "catalog": "Ninja Foodi DZ201 8-Quart 6-in-1 DualZone Air Fryer",
+    "match": true
+  },
+  {
+    "id": "t04",
+    "split": "test",
+    "listing": "Patagonia Better Sweater Fleece Jacket Mens Medium Navy",
+    "catalog": "Patagonia Men's Better Sweater Fleece Jacket, Navy Blue, M",
+    "match": true
+  },
+  {
+    "id": "t05",
+    "split": "test",
+    "listing": "Lego Classic Large Creative Brick Box 790 pieces 10698",
+    "catalog": "LEGO Classic Large Creative Brick Box 10698 Building Toy Set (790 Pieces)",
+    "match": true
+  },
+  {
+    "id": "t06",
+    "split": "test",
+    "listing": "Canon EOS R50 mirrorless camera body only black",
+    "catalog": "Canon EOS R50 Mirrorless Camera, Body Only, Black",
+    "match": true
+  },
+  {
+    "id": "t07",
+    "split": "test",
+    "listing": "Crocs Classic Clog Unisex Size M9 Navy",
+    "catalog": "Crocs Unisex Classic Clog, Men's 9 / Women's 11, Navy",
+    "match": true
+  },
+  {
+    "id": "t08",
+    "split": "test",
+    "listing": "Sodastream Terra sparkling water maker black with CO2",
+    "catalog": "SodaStream Terra Sparkling Water Maker Bundle (Black) with CO2 Cylinder",
+    "match": true
+  },
+  {
+    "id": "t09",
+    "split": "test",
+    "listing": "Garmin Forerunner 265 GPS running watch black",
+    "catalog": "Garmin Forerunner 265 GPS Running Smartwatch, Black",
+    "match": true
+  },
+  {
+    "id": "t10",
+    "split": "test",
+    "listing": "Yeti Rambler 20 oz tumbler stainless",
+    "catalog": "YETI Rambler 20 oz Tumbler, Stainless Steel, with MagSlider Lid",
+    "match": true
+  },
+  {
+    "id": "t11",
+    "split": "test",
+    "listing": "Dyson V8 cordless vacuum silver",
+    "catalog": "Dyson V11 Cordless Vacuum Cleaner, Silver",
+    "match": false
+  },
+  {
+    "id": "t12",
+    "split": "test",
+    "listing": "AirPods Pro 2nd generation USB-C",
+    "catalog": "Apple AirPods 3rd Generation Wireless Earbuds with Lightning Charging Case",
+    "match": false
+  },
+  {
+    "id": "t13",
+    "split": "test",
+    "listing": "Ninja Foodi 8 Qt DZ201 air fryer",
+    "catalog": "Ninja Air Fryer AF101, 4 Quart",
+    "match": false
+  },
+  {
+    "id": "t14",
+    "split": "test",
+    "listing": "Patagonia Better Sweater fleece jacket mens medium navy",
+    "catalog": "Patagonia Men's Better Sweater Fleece Jacket, Navy Blue, XL",
+    "match": false
+  },
+  {
+    "id": "t15",
+    "split": "test",
+    "listing": "Lego Classic Large Creative Brick Box 790 pieces",
+    "catalog": "LEGO Classic Medium Creative Brick Box 10696, 484 Pieces",
+    "match": false
+  },
+  {
+    "id": "t16",
+    "split": "test",
+    "listing": "Canon EOS R50 body only black",
+    "catalog": "Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens Kit, Black",
+    "match": false
+  },
+  {
+    "id": "t17",
+    "split": "test",
+    "listing": "Crocs Classic Clog size M9 Navy",
+    "catalog": "Crocs Classic Clog, Men's 9, Black",
+    "match": false
+  },
+  {
+    "id": "t18",
+    "split": "test",
+    "listing": "Sodastream Terra black with CO2",
+    "catalog": "SodaStream Art Sparkling Water Maker, White",
+    "match": false
+  },
+  {
+    "id": "t19",
+    "split": "test",
+    "listing": "Garmin Forerunner 265 black",
+    "catalog": "Garmin Forerunner 965 GPS Running Smartwatch, Black",
+    "match": false
+  },
+  {
+    "id": "t20",
+    "split": "test",
+    "listing": "Yeti Rambler 20 oz tumbler stainless",
+    "catalog": "YETI Rambler 30 oz Tumbler, Stainless Steel",
+    "match": false
+  }
+]

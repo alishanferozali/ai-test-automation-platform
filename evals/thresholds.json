@@ -1,0 +1,9 @@
+{
+  "gemini": {
+    "retrieval": {"recall_at_k": 0.85, "mrr": 0.70},
+    "generation": {"faithfulness": 4.0, "relevance": 4.0, "refusal_rate": 0.8, "false_refusal_rate_max": 0.15}
+  },
+  "hash": {
+    "retrieval": {"recall_at_k": 0.90, "mrr": 0.80}
+  }
+}

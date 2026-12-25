@@ -1,0 +1,280 @@
+[
+  {
+    "id": "q01",
+    "question": "How many days do I have to return an item?",
+    "answerable": true,
+    "relevant_docs": [
+      "returns-policy"
+    ],
+    "reference_answer": "You can return items within 30 days of delivery."
+  },
+  {
+    "id": "q02",
+    "question": "Who pays for return shipping if my jacket arrived torn?",
+    "answerable": true,
+    "relevant_docs": [
+      "returns-policy"
+    ],
+    "reference_answer": "Return shipping is free for defective or damaged items."
+  },
+  {
+    "id": "q03",
+    "question": "How long until my refund shows up?",
+    "answerable": true,
+    "relevant_docs": [
+      "returns-policy"
+    ],
+    "reference_answer": "Refunds are issued within 5 to 7 business days after the item reaches the warehouse."
+  },
+  {
+    "id": "q04",
+    "question": "Can I send back something I bought on final sale?",
+    "answerable": true,
+    "relevant_docs": [
+      "returns-policy"
+    ],
+    "reference_answer": "No. Items marked Final Sale cannot be returned or exchanged."
+  },
+  {
+    "id": "q05",
+    "question": "What does standard shipping cost, and is it ever free?",
+    "answerable": true,
+    "relevant_docs": [
+      "shipping"
+    ],
+    "reference_answer": "Standard shipping costs $4.99 and is free for orders over $50."
+  },
+  {
+    "id": "q06",
+    "question": "I need my order fast. How quickly does express shipping arrive?",
+    "answerable": true,
+    "relevant_docs": [
+      "shipping"
+    ],
+    "reference_answer": "Express shipping takes 1 to 2 business days and costs $12.99."
+  },
+  {
+    "id": "q07",
+    "question": "Do you deliver to Germany?",
+    "answerable": true,
+    "relevant_docs": [
+      "shipping"
+    ],
+    "reference_answer": "Yes. Germany is one of the countries Swag Labs ships to."
+  },
+  {
+    "id": "q08",
+    "question": "Who pays import taxes on international orders?",
+    "answerable": true,
+    "relevant_docs": [
+      "shipping"
+    ],
+    "reference_answer": "The customer is responsible for import duties and taxes."
+  },
+  {
+    "id": "q09",
+    "question": "How long is the password reset link valid?",
+    "answerable": true,
+    "relevant_docs": [
+      "password-reset"
+    ],
+    "reference_answer": "The reset link expires after 30 minutes."
+  },
+  {
+    "id": "q10",
+    "question": "What are the requirements for a new password?",
+    "answerable": true,
+    "relevant_docs": [
+      "password-reset"
+    ],
+    "reference_answer": "At least 12 characters with at least one number and one symbol, and it cannot repeat the last 5 passwords."
+  },
+  {
+    "id": "q11",
+    "question": "My account got locked after too many wrong passwords. When can I log in again?",
+    "answerable": true,
+    "relevant_docs": [
+      "locked-accounts"
+    ],
+    "reference_answer": "The lock lifts automatically after 15 minutes."
+  },
+  {
+    "id": "q12",
+    "question": "Does Swag Labs support two-factor authentication?",
+    "answerable": true,
+    "relevant_docs": [
+      "locked-accounts"
+    ],
+    "reference_answer": "Yes. Codes come by text message or an authenticator app."
+  },
+  {
+    "id": "q13",
+    "question": "Can I pay with Apple Pay?",
+    "answerable": true,
+    "relevant_docs": [
+      "payment-methods"
+    ],
+    "reference_answer": "Yes, Apple Pay is accepted."
+  },
+  {
+    "id": "q14",
+    "question": "When is my card actually charged?",
+    "answerable": true,
+    "relevant_docs": [
+      "payment-methods"
+    ],
+    "reference_answer": "The card is charged when the order ships."
+  },
+  {
+    "id": "q15",
+    "question": "Can I use a gift card together with PayPal?",
+    "answerable": true,
+    "relevant_docs": [
+      "payment-methods"
+    ],
+    "reference_answer": "No. Gift cards cannot be combined with PayPal in the same order."
+  },
+  {
+    "id": "q16",
+    "question": "How long is the warranty on a backpack?",
+    "answerable": true,
+    "relevant_docs": [
+      "warranty"
+    ],
+    "reference_answer": "Backpacks have a 2-year warranty against defects."
+  },
+  {
+    "id": "q17",
+    "question": "What do I need to provide to claim a warranty repair?",
+    "answerable": true,
+    "relevant_docs": [
+      "warranty"
+    ],
+    "reference_answer": "Your order number and photos of the defect."
+  },
+  {
+    "id": "q18",
+    "question": "Can I cancel my order after a few hours?",
+    "answerable": true,
+    "relevant_docs": [
+      "order-tracking"
+    ],
+    "reference_answer": "No. Orders can only be cancelled within 1 hour of placing them."
+  },
+  {
+    "id": "q19",
+    "question": "How soon after shipping do I get a tracking email?",
+    "answerable": true,
+    "relevant_docs": [
+      "order-tracking"
+    ],
+    "reference_answer": "Within 24 hours after the order ships."
+  },
+  {
+    "id": "q20",
+    "question": "How many loyalty points do I need for a $5 discount?",
+    "answerable": true,
+    "relevant_docs": [
+      "loyalty-program"
+    ],
+    "reference_answer": "100 points."
+  },
+  {
+    "id": "q21",
+    "question": "What perks do Gold members get?",
+    "answerable": true,
+    "relevant_docs": [
+      "loyalty-program"
+    ],
+    "reference_answer": "Gold members get free express shipping on all orders."
+  },
+  {
+    "id": "q22",
+    "question": "How do I wash the fleece jacket?",
+    "answerable": true,
+    "relevant_docs": [
+      "product-care"
+    ],
+    "reference_answer": "Machine wash cold with similar colors and tumble dry on low heat. Do not iron or dry clean."
+  },
+  {
+    "id": "q23",
+    "question": "Is the bike light waterproof?",
+    "answerable": true,
+    "relevant_docs": [
+      "product-care"
+    ],
+    "reference_answer": "No. It is water-resistant, not waterproof."
+  },
+  {
+    "id": "q24",
+    "question": "What are the phone number and opening hours for support?",
+    "answerable": true,
+    "relevant_docs": [
+      "contact-support"
+    ],
+    "reference_answer": "Call 1-800-555-0142, Monday to Friday, 9 am to 6 pm Eastern Time."
+  },
+  {
+    "id": "q25",
+    "question": "My backpack fell apart after 6 months. Can I still get help?",
+    "answerable": true,
+    "relevant_docs": [
+      "warranty",
+      "returns-policy"
+    ],
+    "reference_answer": "The 30-day return window has passed, but backpacks have a 2-year warranty, so contact support with the order number and photos of the defect."
+  },
+  {
+    "id": "q26",
+    "question": "If I'm a Gold member, how much does express shipping cost me?",
+    "answerable": true,
+    "relevant_docs": [
+      "loyalty-program",
+      "shipping"
+    ],
+    "reference_answer": "Express shipping is free for Gold members."
+  },
+  {
+    "id": "q27",
+    "question": "Do you sell running shoes?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q28",
+    "question": "Is there a student discount?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q29",
+    "question": "Who is the CEO of Swag Labs?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q30",
+    "question": "What is the capital of France?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q31",
+    "question": "Can I pick up my order in a physical store?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q32",
+    "question": "Do you offer gift wrapping?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  }
+]

@@ -14,3 +14,7 @@ WEEK2_GEMINI_GUIDE.md
 GITIGNORE_ADDITIONS.txt
 .DS_Store
 git-commands
+.rag_cache/
+evals/reports/*
+!evals/reports/.gitkeep
+WEEK3_GUIDE.md
