@@ -2,7 +2,11 @@
 import httpx
 import pytest
 
-from rag_service.llm import retry_transient
+# Skip (instead of crashing) where the AI libraries are not installed, e.g. the Week 1 browser-test workflow.
+httpx = pytest.importorskip("httpx")
+pytest.importorskip("google.genai")
+
+from rag_service.llm import retry_transient  # noqa: E402
 
 
 def test_retries_a_dropped_connection_then_succeeds():
