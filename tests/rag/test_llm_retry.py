@@ -1,5 +1,4 @@
 """A dropped network connection must be retried, but real mistakes must not."""
-import httpx
 import pytest
 
 # Skip (instead of crashing) where the AI libraries are not installed, e.g. the Week 1 browser-test workflow.
