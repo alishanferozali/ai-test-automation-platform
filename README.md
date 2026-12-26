@@ -124,4 +124,19 @@ What I checked:
 `evals/golden.json` is the answer key: 37 questions (3 answerable, 2 not covered by the documents), each with the documents that hold the answer and a reference answer. I checked 3 answers by hand against the source documents and added 5 of my own, including one that needs two documents. The key has its own tests (unique ids, documents exist, unanswerable questions have no documents), because a wrong answer key makes every later score meaningless. 
 
 I tested the key by breaking it on purpose. A misspelled document name is caught by the tests, but pointing a question at a real but wrong document is not. Only checking answers by hand against the source finds that, so the hand check is part of the process.
+
+### Day 18: Retrieval baseline (Gemini embeddings, 37 questions)
+
+| k | recall@k | MRR |
+|---|---|---|
+| 1 | 0.914 | 0.966 |
+| 3 | 1.000 | 0.983 |
+| 5 | 1.000 | 0.983 |
+
+- Recall rises with k because questions that need two documents cannot find both with a single slot. By k = 3 every expected document is found.
+- MRR is 0.983 from k = 3 on, so the first retrieved chunk is almost always the right one (one question ranked it second).
+- No retrieval misses at k = 3 or k = 5. At k = 1 the misses are the multi-document questions.
+- For comparison, the offline hash embedder scored recall 0.983 and MRR 0.925 at k = 5. It missed the two-document question that Gemini found.
+- Limitation: recall is saturated at 1.0 on this small collection, so these questions can no longer show improvement. Harder paraphrased questions would be the next step.
+- At k = 1 the Gemini misses were three two-document questions (q25, q26, q34), which cannot be fully found with one slot, and one real miss: q03 ("How long until my refund shows up?") ranked order-tracking above returns-policy, probably because "shows up" sounds like order status. The answer key was correct. All four are found at k = 3. The offline hash embedder had four single-document misses at k = 1 (q03, q07, q08, q11) because it only matches shared words; Gemini fixed three of them.
 - [ ] Week 4: Kubernetes Job, polish
