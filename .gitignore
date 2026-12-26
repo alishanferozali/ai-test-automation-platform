@@ -18,3 +18,4 @@ git-commands
 evals/reports/*
 !evals/reports/.gitkeep
 WEEK3_GUIDE.md
+judge_check.py

@@ -1,0 +1,58 @@
+name: evals
+
+on:
+  push:
+    paths: ["rag_service/**", "evals/**", "tests/rag/**", "requirements-rag.txt", ".github/workflows/evals.yml"]
+  pull_request:
+    paths: ["rag_service/**", "evals/**", "tests/rag/**", "requirements-rag.txt", ".github/workflows/evals.yml"]
+  workflow_dispatch:   # lets you start the live evaluation by hand from the Actions tab
+
+jobs:
+  offline:
+    # Needs NO API key: unit tests + the retrieval quality gate with the offline hash embedder.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-rag.txt
+
+      - name: Unit tests for the RAG service and the harness
+        run: pytest tests/rag -q
+
+      - name: Retrieval quality gate (fails the build if scores drop below evals/thresholds.json)
+        run: python -m evals.run_eval --embedder hash --retrieval-only
+
+      - name: Product verification smoke test
+        run: python -m evals.product_verification --embedder hash --no-llm
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/reports/
+
+  live:
+    # Real Gemini calls. Only when you start it by hand, because the free tier has limits.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-rag.txt
+      - name: Full evaluation with Gemini (answers + judge, 2 repeats)
+        run: python -m evals.run_eval --repeats 2
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-live
+          path: evals/reports/
