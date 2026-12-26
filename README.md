@@ -119,4 +119,9 @@ What I checked:
 - **Pipeline failures** return a generic **502** to the caller, while the real error goes to the server log. This keeps internal details from leaking.
 
 **Bug I hit:** `/ask` returned 502 because `uvicorn` was running on a different Python than my `.venv`, so `google.genai` was missing. I found it by logging the real exception, and fixed it by starting the server with `python -m uvicorn`.
+
+### Day 17: Golden dataset
+`evals/golden.json` is the answer key: 37 questions (3 answerable, 2 not covered by the documents), each with the documents that hold the answer and a reference answer. I checked 3 answers by hand against the source documents and added 5 of my own, including one that needs two documents. The key has its own tests (unique ids, documents exist, unanswerable questions have no documents), because a wrong answer key makes every later score meaningless. 
+
+I tested the key by breaking it on purpose. A misspelled document name is caught by the tests, but pointing a question at a real but wrong document is not. Only checking answers by hand against the source finds that, so the hand check is part of the process.
 - [ ] Week 4: Kubernetes Job, polish

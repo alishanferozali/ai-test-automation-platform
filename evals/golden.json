@@ -276,5 +276,40 @@
     "answerable": false,
     "relevant_docs": [],
     "reference_answer": ""
+  },
+    {
+    "id": "q33",
+    "question": "What will support ask me to confirm if my account was locked because of suspicious activity?",
+    "answerable": true,
+    "relevant_docs": ["locked-accounts"],
+    "reference_answer": "Your email address and the last four digits of a payment method used on the account."
+  },
+  {
+    "id": "q34",
+    "question": "I just placed an order with the wrong address. How long can I change it, and what number can I call for help?",
+    "answerable": true,
+    "relevant_docs": ["order-tracking", "contact-support"],
+    "reference_answer": "The address can be changed only within 2 hours of placing the order and before it ships. You can call support at 1-800-555-0142, Monday to Friday, 9 am to 6 pm Eastern Time."
+  },
+  {
+    "id": "q35",
+    "question": "How long do my loyalty points last before they disappear?",
+    "answerable": true,
+    "relevant_docs": ["loyalty-program"],
+    "reference_answer": "Points expire 12 months after they are earned."
+  },
+  {
+    "id": "q36",
+    "question": "Do you match prices if I find the same item cheaper somewhere else?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
+  },
+  {
+    "id": "q37",
+    "question": "Is there a mobile app I can download to shop?",
+    "answerable": false,
+    "relevant_docs": [],
+    "reference_answer": ""
   }
 ]
