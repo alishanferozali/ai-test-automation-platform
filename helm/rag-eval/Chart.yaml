@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rag-eval
+description: Runs the RAG evaluation quality gate as a Kubernetes Job (or a nightly CronJob)
+type: application
+version: 0.1.0
+appVersion: "1.0"

@@ -1,0 +1,53 @@
+# The LIVE evaluation: real Gemini calls (answers + judge). It needs the API key from a Kubernetes SECRET.
+# Create the secret first (the key never goes into a file in Git):
+#   kubectl create secret generic gemini-api --from-literal=GEMINI_API_KEY="$GEMINI_API_KEY"
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rag-eval-live
+  labels:
+    app: rag-eval
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 3600      # a full run with pauses between API calls can take a while
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: rag-eval
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: eval
+          image: ai-evals:local
+          imagePullPolicy: IfNotPresent
+          args: ["--embedder", "gemini", "--repeats", "2", "--out-dir", "/tmp/reports"]
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-api
+                  key: GEMINI_API_KEY
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

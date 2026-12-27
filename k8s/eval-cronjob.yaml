@@ -1,0 +1,51 @@
+# A CRONJOB creates a new Job on a schedule: a nightly quality check, like a night watchman.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rag-eval-nightly
+  labels:
+    app: rag-eval
+spec:
+  schedule: "0 3 * * *"            # every day at 03:00 (minute hour day month weekday)
+  concurrencyPolicy: Forbid        # never start a new run while the last one is still going
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 600
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: rag-eval
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: eval
+              image: ai-evals:local
+              imagePullPolicy: IfNotPresent
+              args: ["--embedder", "hash", "--retrieval-only", "--k", "5", "--out-dir", "/tmp/reports"]
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}

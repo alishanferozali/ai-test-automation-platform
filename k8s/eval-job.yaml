@@ -1,0 +1,46 @@
+# A Kubernetes JOB runs a container once, until it finishes. Here: the offline quality gate.
+# The container's exit code decides the result: 0 = Complete, 1 = Failed.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rag-eval-offline
+  labels:
+    app: rag-eval
+spec:
+  backoffLimit: 0                  # a failed quality gate is a real result, do not retry it
+  activeDeadlineSeconds: 600       # kill it if it runs longer than 10 minutes
+  ttlSecondsAfterFinished: 3600    # clean the finished Job up after an hour
+  template:
+    metadata:
+      labels:
+        app: rag-eval
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: eval
+          image: ai-evals:local
+          imagePullPolicy: IfNotPresent
+          args: ["--embedder", "hash", "--retrieval-only", "--k", "5", "--out-dir", "/tmp/reports"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

@@ -1,5 +1,26 @@
-.venv
-__pycache__
+# Secrets and local settings: never copy these into an image
+.env
+.env.*
+!.env.example
+
+# Python and tool junk
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Generated output and caches
+.rag_cache
+reports/
+evals/reports
+results/
+test-results/
+.playwright-mcp/
+
+# Not needed inside an image
 .git
-test-results
-reports
+WEEK*_GUIDE.md
+GITIGNORE_ADDITIONS.txt
+git-commands
+judge_check.py
