@@ -1,0 +1,67 @@
+{{- if not .Values.schedule }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: rag-eval
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: {{ .Values.deadlineSeconds }}
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: rag-eval
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: eval
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          args:
+            - "--embedder"
+            - {{ .Values.embedder | quote }}
+            - "--k"
+            - {{ .Values.k | quote }}
+            - "--out-dir"
+            - "/tmp/reports"
+            {{- if .Values.retrievalOnly }}
+            - "--retrieval-only"
+            {{- end }}
+            {{- if not .Values.retrievalOnly }}
+            - "--repeats"
+            - {{ .Values.repeats | quote }}
+            {{- end }}
+          {{- if eq .Values.embedder "gemini" }}
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secretName }}
+                  key: GEMINI_API_KEY
+          {{- end }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+{{- end }}

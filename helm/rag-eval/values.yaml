@@ -1,0 +1,15 @@
+# The settings you can change without editing any YAML template.
+# Example:  helm template my-run ./helm/rag-eval --set k=1
+
+image: ai-evals:local
+imagePullPolicy: IfNotPresent
+
+embedder: hash          # "hash" = offline, no key needed;  "gemini" = real embeddings (needs the secret)
+k: 5                    # how many chunks the search returns
+retrievalOnly: true     # true = only check retrieval (cheap);  false = also answer and judge (calls Gemini)
+repeats: 1              # answer passes (only used when retrievalOnly is false)
+
+schedule: ""            # empty = one Job.  e.g. "0 3 * * *" = a nightly CronJob
+secretName: gemini-api  # the Kubernetes secret holding GEMINI_API_KEY (only used when embedder is gemini)
+
+deadlineSeconds: 900    # stop the run if it takes longer than this

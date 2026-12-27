@@ -1,21 +1,24 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python and tool junk
 .venv/
 __pycache__/
 *.pyc
-.env
-test-results/
-reports/
 .pytest_cache/
-WEEK1_GUIDE.md
-.env
-results/
-WEEK2_GUIDE.md
-WEEK2_GEMINI_GUIDE.md
-.playwright-mcp/
-GITIGNORE_ADDITIONS.txt
 .DS_Store
-git-commands
+
+# Generated output and caches (reports/ also covers evals/reports)
+reports/
+results/
+test-results/
 .rag_cache/
-evals/reports/*
-!evals/reports/.gitkeep
-WEEK3_GUIDE.md
+.playwright-mcp/
+
+# Personal helper files that should not be published
+WEEK*_GUIDE.md
+GITIGNORE_ADDITIONS.txt
+git-commands
 judge_check.py

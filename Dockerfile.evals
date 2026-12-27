@@ -1,0 +1,29 @@
+# A small image that runs the RAG evaluation (the quality gate) and nothing else.
+# Build:  docker build -f Dockerfile.evals -t ai-evals .
+# Run:    docker run --rm ai-evals                      (offline gate, no key needed)
+FROM python:3.12-slim
+
+# No .pyc files, instant log output, and a writable cache folder that works with a read-only filesystem.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    RAG_CACHE_DIR=/tmp/rag_cache
+
+WORKDIR /app
+
+# Install libraries first: this layer is reused until requirements-rag.txt changes.
+COPY requirements-rag.txt .
+RUN pip install --no-cache-dir -r requirements-rag.txt
+
+# Only the code the evaluation needs (not the browser tests, not .env, not the venv).
+COPY rag_service ./rag_service
+COPY evals ./evals
+COPY agent/__init__.py agent/gemini_client.py ./agent/
+
+# Do not run as root inside the container.
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin evaluser
+USER 10001
+
+# The container behaves like the command  python -m evals.run_eval <arguments>.
+# Its exit code is the gate: 0 = quality gate passed, 1 = failed.
+ENTRYPOINT ["python", "-m", "evals.run_eval"]
+CMD ["--embedder", "hash", "--retrieval-only", "--out-dir", "/tmp/reports"]
