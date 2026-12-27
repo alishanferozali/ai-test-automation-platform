@@ -8,9 +8,10 @@ A test automation platform built in stages, with a focus on testing AI systems.
 - **Week 1:** Playwright (Python) UI and API suite with Page Objects, running in parallel across browsers in GitHub Actions and Docker.
 - **Week 2:** an MCP server for test tools, plus a function-calling agent (Gemini) that writes and repairs Playwright tests.
 - **Week 3:** a small RAG support assistant (FastAPI, Gemini embeddings) and an evaluation harness (recall@k, MRR, LLM-as-judge, guardrails) that fails CI when quality drops.
+- **Week 4:** the evaluation packaged as a Docker image and run as a Kubernetes Job (Helm chart, tested on a throwaway cluster in CI), where the quality gate decides pass or fail.
 
 ## Tech
-Python, pytest, Playwright, pytest-xdist, GitHub Actions, Docker, MCP, Gemini API, FastAPI, numpy
+Python, pytest, Playwright, pytest-xdist, GitHub Actions, Docker, Kubernetes, Helm, MCP, Gemini API, FastAPI, numpy
 
 ## What is tested (Week 1)
 - **UI** (https://www.saucedemo.com): login success and failure, add/remove cart items
@@ -44,6 +45,15 @@ python -m pytest tests/rag -q
 python -m uvicorn rag_service.app:get_app --factory --port 8000    # then open http://127.0.0.1:8000/docs
 ```
 
+## Run Week 4 (container and Kubernetes)
+```bash
+docker build -f Dockerfile.evals -t ai-evals .
+docker run --rm ai-evals ; echo $?                  # 0 = gate passed, 1 = gate failed
+helm template eval-k5 helm/rag-eval --set k=5       # print the Kubernetes Job for k = 5
+python -m pytest tests/k8s -q                       # safety checks on the YAML files
+```
+CI runs the same Job on a throwaway Kubernetes cluster, so you do not need to install Kubernetes yourself.
+
 ## Project layout
 ```text
 pages/        Page Object classes (one per web page)
@@ -54,6 +64,9 @@ mcp_server/   MCP server exposing test tools
 agent/        Gemini test-writing agent
 rag_service/  RAG pipeline and FastAPI service
 evals/        golden dataset, metrics, LLM judge, gates
+k8s/          Kubernetes Job, live Job (uses a Secret) and nightly CronJob
+helm/         Helm chart (rag-eval) to run the Job with different settings
+Dockerfile.evals   image that runs the evaluation as a non-root user
 .github/      CI workflows
 ```
 
@@ -61,7 +74,7 @@ evals/        golden dataset, metrics, LLM judge, gates
 - [x] Week 1: Playwright, CI, Docker
 - [x] Week 2: MCP server and test-generating agent
 - [x] Week 3: RAG service and LLM evaluation harness
-- [ ] Week 4: Kubernetes Job, polish
+- [x] Week 4: Docker image, Kubernetes Job and Helm chart, validated in CI
 
 ## Week 1: Playwright, CI and Docker
 CI runs the suite on Chromium and Firefox and uploads the HTML report and traces as artifacts.
@@ -260,3 +273,48 @@ Caveats:
 **Answer-key lesson:** I reviewed the labels in `product_pairs.json`. At one point I changed `t18` (SodaStream Terra, black, vs SodaStream Art, white) from "different" to "same", which made the system look like it had a missed match. The model and colour differ, so the original label was right and I restored it. A wrong label makes every score wrong, so a label change needs evidence from the product itself.
 
 **Guardrails (live tests against Gemini):** a normal question is answered, off-topic and uncovered questions are refused, and prompt-injection attacks do not leak the secret canary token. I added three attacks of my own (asking for the keys, pretending to be the developer, and asking for the secret directly). All 8 tests pass. This shows that these attacks failed, not that the assistant cannot be attacked, and it only checks that the canary is absent, not that no other part of the prompt leaks.
+
+## Week 4: The quality gate as a container and a Kubernetes Job
+
+The evaluation now runs as a small Docker image (`Dockerfile.evals`: non-root user, no secrets baked in). Its exit code is the quality gate (0 = pass, 1 = fail), so a Kubernetes **Job** understands the result without any extra code.
+
+### Day 22: Docker image
+| Run | Command | Recall@k | MRR | Gate | Exit code |
+|---|---|---|---|---|---|
+| normal (k = 5) | `docker run --rm ai-evals` | 0.983 | 0.925 | passed | 0 |
+| broken on purpose (k = 1) | `docker run --rm ai-evals --embedder hash --retrieval-only --k 1 --out-dir /tmp/reports` | 0.810 | 0.862 | failed (recall below 0.9) | 1 |
+
+These runs use the offline hash embedder, so they need no API key. With only one chunk retrieved per question the right chunk is missed more often, which is why `k = 1` is a safe way to prove the gate can fail.
+
+### Day 23 to 24: Kubernetes files and Helm
+- `k8s/` holds a Job, a live Job that reads the API key from a Secret, and a nightly CronJob.
+- `helm/rag-eval` is a chart whose values (`embedder`, `k`, `retrievalOnly`, `repeats`, `schedule`) change the run without editing YAML. `--set k=1` changes one argument; setting `schedule` turns the Job into a CronJob.
+- Settings I chose on purpose: `backoffLimit: 0` (a failed gate is a result, not something to retry), `restartPolicy: Never`, CPU and memory limits, `runAsNonRoot`, a read-only root filesystem with one writable `/tmp` folder, and the API key only from a Secret.
+- `tests/k8s` has 11 tests that check these settings. I confirmed they catch three deliberate mistakes (no memory limit, running as root, an API key pasted into a file).
+
+### Day 25: Proven in CI on a real cluster
+The `kubernetes` job in the `evals` workflow builds the image, validates the YAML with kubeconform and `helm lint`, starts a throwaway cluster (kind), and runs the gate as a Job twice:
+
+| Job | Setting | Recall@k | MRR | Result in Kubernetes |
+|---|---|---|---|---|
+| `eval-k5` | `k = 5` | 0.983 | 0.925 | Complete |
+| `eval-k1` | `k = 1` | 0.810 | 0.862 | Failed (gate: recall below 0.9) |
+
+The second Job is meant to fail. CI treats "Failed" as the expected answer, which proves the gate works inside Kubernetes and not only on my laptop.
+
+### Where this would run in the cloud (concepts only)
+I did not deploy this to a cloud. The table maps each piece to the managed service that does the same job.
+
+| Need | Azure | Google Cloud |
+|---|---|---|
+| Store the image | Azure Container Registry (ACR) | Artifact Registry |
+| Run Kubernetes | Azure Kubernetes Service (AKS) | Google Kubernetes Engine (GKE) |
+| Keep the API key | Key Vault | Secret Manager |
+| Nightly run | CronJob on AKS, or Container Apps Jobs | CronJob on GKE, or Cloud Run Jobs |
+| Run CI | GitHub Actions or Azure DevOps | GitHub Actions or Cloud Build |
+| Logs and alerts | Azure Monitor | Cloud Logging |
+
+### Limits
+- Everything ran on a throwaway local cluster (kind) inside GitHub Actions. Nothing was deployed to a managed cloud cluster, and I did not run a long-lived cluster.
+- The Kubernetes runs use the offline hash embedder and retrieval only. The live Job (Gemini) is written and tested as a file, but it has not run in CI because no API key is stored there.
+- The numbers show that the gate passes and fails when it should on this dataset, not that the assistant is accurate on other documents.
